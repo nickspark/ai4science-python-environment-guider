@@ -1,254 +1,142 @@
-# \# APEG v1.0 — AI / AI4Science Python Environment Guider
+# APEG — AI / AI4Science Python Environment Guider
 
-# 
+APEG is a Skill for reproducing, diagnosing, and repairing Python environments for AI and AI4Science research repositories.
 
-# APEG is a Skill for reproducing, diagnosing, and repairing Python environments for AI and AI4Science research repositories.
+APEG focuses on real-world research stacks involving:
 
-# 
+- PyTorch
+- PyTorch Geometric (PyG)
+- DGL
+- RDKit
+- CUDA
+- PyTorch Lightning
+- Legacy academic codebases
 
-# APEG focuses on real-world research stacks involving:
+> Make broken research environments reproducible again.
 
-# 
+---
 
-# \* PyTorch
+## Why APEG Exists
 
-# \* PyTorch Geometric (PyG)
+AI and AI4Science repositories frequently fail because of:
 
-# \* DGL
+- CUDA / PyTorch version mismatch
+- PyG / DGL wheel incompatibility
+- NumPy ABI breaks
+- Over-pinned `requirements.txt`
+- Legacy APIs from older repositories
+- Cluster / workstation environment differences
+- Regional package download constraints
 
-# \* RDKit
+APEG is not a simple installer.
 
-# \* CUDA
+It is a compatibility reasoning Skill designed to generate safe and reproducible environment setup plans.
 
-# \* PyTorch Lightning
+---
 
-# \* Legacy academic codebases
+## Core Workflow
 
-# 
+```mermaid
+flowchart LR
+A[Probe Machine] --> B[Audit Repository]
+B --> C[Infer Constraints]
+C --> D[Generate Install Plan]
+D --> E[Install Safely]
+E --> F[Verify Runtime]
+F --> G[Collect Feedback]
+```
 
-# > Make broken research environments reproducible again.
+APEG follows:
 
-# 
+**Probe → Analyze → Constrain → Plan → Install → Verify**
 
-# \---
+---
 
-# 
+## Installation
 
-# \## Why APEG exists
+Please refer to:
 
-# 
+**docs/install-skill.md**
 
-# AI and AI4Science repositories frequently fail because of:
+This document contains installation instructions for:
 
-# 
+- ChatGPT Skills
+- Claude Code
+- Codex
+- Other agentic coding environments
 
-# \* CUDA / PyTorch version mismatch
+---
 
-# \* PyG / DGL wheel incompatibility
+## Key Features
 
-# \* NumPy ABI breaks
+### Environment Diagnostics
 
-# \* Over-pinned `requirements.txt`
+Automatically inspect:
 
-# \* Legacy APIs from older repositories
+- Python version
+- CUDA version
+- GPU availability
+- OS information
+- Existing package ecosystem
 
-# \* Cluster / workstation environment differences
+### Dependency Reasoning
 
-# \* Regional package download constraints
+Analyze:
 
-# 
+- requirements.txt
+- pyproject.toml
+- setup.py
+- environment.yml
 
-# APEG is not a simple installer.
+Identify:
 
-# 
+- incompatible pins
+- unsafe upgrades
+- wheel availability constraints
 
-# It is a compatibility reasoning Skill designed to generate safe and reproducible environment setup plans.
+### Compatibility Matrix
 
-# 
+APEG maintains a known-good compatibility matrix for common AI and AI4Science stacks.
 
-# \---
+### Legacy Repository Support
 
-# 
+Special handling for research repositories from 2019–2022.
 
-# \## Core Workflow
+---
 
-# 
+## Community Feedback
 
-# ```mermaid
+Users are encouraged to submit:
 
-# flowchart LR
+- Success reports
+- Partial-success reports
+- Failure reports
 
-# A\[Probe Machine] --> B\[Audit Repository]
+via GitHub Issues.
 
-# B --> C\[Infer Constraints]
+---
 
-# C --> D\[Generate Install Plan]
+## Version Policy
 
-# D --> E\[Install Safely]
+APEG v1.0 is the first stable release.
 
-# E --> F\[Verify Runtime]
+---
 
-# F --> G\[Collect Feedback]
+## Repository Structure
 
-# ```
+```text
+APEG/
+├── README.md
+├── SKILL.md
+├── docs/
+├── scripts/
+├── evals/
+├── community/
+└── .github/
+```
 
-# 
+---
 
-# APEG follows:
+## License
 
-# 
-
-# \*\*Probe → Analyze → Constrain → Plan → Install → Verify\*\*
-
-# 
-
-# \---
-
-# 
-
-# \## Installation
-
-# 
-
-# Please refer to:
-
-# 
-
-# \*\*\[docs/install-skill.md](docs/install-skill.md)\*\*
-
-# 
-
-# This document contains installation instructions for:
-
-# 
-
-# \* ChatGPT Skills
-
-# \* Claude Code
-
-# \* Codex
-
-# \* Other agentic coding environments
-
-# 
-
-# \---
-
-# 
-
-# \## Community Feedback
-
-# 
-
-# APEG improves through real-world installation reports.
-
-# 
-
-# Users are encouraged to submit:
-
-# 
-
-# \* Success reports
-
-# \* Partial-success reports
-
-# \* Failure reports
-
-# 
-
-# via GitHub Issues.
-
-# 
-
-# Reported environments can be used to improve:
-
-# 
-
-# \* Known-good compatibility matrix
-
-# \* Compatibility heuristics
-
-# \* Legacy repair rules
-
-# 
-
-# \---
-
-# 
-
-# \## Version Policy
-
-# 
-
-# APEG v1.0 is the first stable release.
-
-# 
-
-# For the v1.0 series:
-
-# 
-
-# \* The workflow order is frozen.
-
-# \* Existing compatibility matrix entries should not be removed without evidence.
-
-# \* New heuristics, fixes, and evaluation cases may be added.
-
-# \* APEG should remain non-destructive by default.
-
-# 
-
-# \---
-
-# 
-
-# \## Repository Structure
-
-# 
-
-# ```text
-
-# APEG/
-
-# ├── README.md
-
-# ├── SKILL.md
-
-# ├── docs/
-
-# │   ├── install-skill.md
-
-# │   ├── architecture.md
-
-# │   ├── legacy-code-fixes.md
-
-# │   └── ...
-
-# ├── scripts/
-
-# ├── evals/
-
-# ├── community/
-
-# └── .github/
-
-# ```
-
-# 
-
-# \---
-
-# 
-
-# \## License
-
-# 
-
-# Licensed under the Apache License 2.0.
-
-# 
-
-# See `LICENSE` for details.
-
-# 
-
+Licensed under the Apache License 2.0.
