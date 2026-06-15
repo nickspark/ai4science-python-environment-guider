@@ -1,0 +1,37 @@
+{
+  "version": "v1.0",
+  "entries": [
+    {
+      "name": "modern_pyg_cuda118",
+      "python": "3.10",
+      "torch": "2.1.*",
+      "cuda": "11.8",
+      "pyg": "2.4.*",
+      "notes": "Good general baseline for modern PyG repos."
+    },
+    {
+      "name": "modern_pyg_cuda121",
+      "python": "3.10",
+      "torch": "2.2.*",
+      "cuda": "12.1",
+      "pyg": "2.5.*",
+      "notes": "Use when CUDA 12.1 wheel ecosystem is required."
+    },
+    {
+      "name": "legacy_2020_2021",
+      "python": "3.8",
+      "torch": "1.10.*",
+      "cuda": "10.2",
+      "pyg": "2.0.*",
+      "notes": "Fallback for older academic repos."
+    },
+    {
+      "name": "cpu_safe_debug",
+      "python": "3.10",
+      "torch": "2.1.*+cpu",
+      "cuda": "none",
+      "pyg": "cpu",
+      "notes": "Use for dependency debugging when GPU wheels are unavailable."
+    }
+  ]
+}

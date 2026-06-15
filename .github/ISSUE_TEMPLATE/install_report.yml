@@ -1,0 +1,54 @@
+name: APEG installation report
+description: Report whether APEG v1.0 succeeded on a repository
+title: "[APEG v1.0 report] "
+labels: ["apeg-report"]
+body:
+  - type: input
+    id: repo
+    attributes:
+      label: Repository
+      description: Link to the repository you tried to reproduce.
+      placeholder: https://github.com/org/repo
+    validations:
+      required: true
+
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - success
+        - partial
+        - fail
+    validations:
+      required: true
+
+  - type: input
+    id: python
+    attributes:
+      label: Python version
+      placeholder: "3.10"
+
+  - type: input
+    id: torch
+    attributes:
+      label: Torch version
+      placeholder: "2.1.0"
+
+  - type: input
+    id: cuda
+    attributes:
+      label: CUDA version
+      placeholder: "11.8"
+
+  - type: input
+    id: os_gpu
+    attributes:
+      label: OS / GPU
+      placeholder: "Ubuntu 22.04 / A100"
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes or error logs
+      description: Paste key logs if failed.

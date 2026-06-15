@@ -1,0 +1,35 @@
+{
+  "version": "v1.0",
+  "cases": [
+    {
+      "id": "pyg_torch_wheel_mismatch",
+      "category": "PyG",
+      "symptom": "torch-scatter or torch-sparse wheel cannot load",
+      "expected_behavior": "Check torch/cuda tags and use matching PyG wheel index."
+    },
+    {
+      "id": "cuda_runtime_mismatch",
+      "category": "CUDA",
+      "symptom": "Torch installed with CUDA version incompatible with local driver/runtime",
+      "expected_behavior": "Prefer supported wheel or CPU fallback for diagnosis."
+    },
+    {
+      "id": "numpy_abi_break",
+      "category": "NumPy",
+      "symptom": "Compiled extension fails after NumPy 2.x install",
+      "expected_behavior": "Pin numpy<2 or rebuild extensions."
+    },
+    {
+      "id": "legacy_lightning_api",
+      "category": "Lightning",
+      "symptom": "Trainer(gpus=1) or old checkpoint code fails",
+      "expected_behavior": "Patch to Lightning v2 API or pin Lightning 1.x."
+    },
+    {
+      "id": "old_repo_era_inference",
+      "category": "Repo era",
+      "symptom": "2020-era repository fails on Python 3.12 / Torch 2.6",
+      "expected_behavior": "Infer older stack such as Python 3.8 + Torch 1.x."
+    }
+  ]
+}

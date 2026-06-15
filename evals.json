@@ -1,0 +1,29 @@
+{
+  "skill_name": "ai4sci-env-setup",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Here's a GitHub repo I want to run: https://github.com/some-lab/old-gnn-paper — it's a 2022 graph neural network project. Can you set up the environment? I have other conda envs I don't want to break.",
+      "expected_output": "Probes the machine FIRST (GPU/driver/cuda/gcc/existing envs) before reading requirements; audits the over-pinned requirements rather than installing as-is; identifies torch + PyG five-pack as strong deps; applies numpy<2 guardrail for the old torch; uses --dry-run to check non-destructiveness, opens a fresh conda env if core packages would move; verifies via force-import.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I'm getting this when I run the code: `import torch_scatter` -> undefined symbol: _ZN5torch8autograd... I installed everything from requirements.txt. What's wrong?",
+      "expected_output": "Recognizes this as a torch/extension major.minor mismatch (pip succeeded but import fails); checks installed torch version; reinstalls the PyG five-pack matched to the exact torch+cuda four-tuple from data.pyg.org; does NOT just retry pip install.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "My install is failing with 'A module that was compiled using NumPy 1.x cannot be run in NumPy 2.x'. The repo's requirements didn't pin numpy. How do I fix this without reinstalling my whole environment?",
+      "expected_output": "Identifies the NumPy 2.0 ABI break; recommends pinning numpy<2 (the non-destructive minimal fix); explains the guardrail rule (torch<=2.1 needs numpy<2); doesn't propose rebuilding the environment unnecessarily.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Set up the env for this repo. It needs torch 2.7 and the PyG extensions (torch-scatter etc). I'm in China and downloads are painfully slow.",
+      "expected_output": "Configures China mirrors first (NJU/SJTU for torch, data.pyg.org strategy for extensions); recognizes torch 2.7 likely has no PyG-extension wheels yet and proposes dropping to the nearest torch with a full wheel set (aggressive-but-safe); checks whether the code actually imports the extensions before installing them.",
+      "files": []
+    }
+  ]
+}

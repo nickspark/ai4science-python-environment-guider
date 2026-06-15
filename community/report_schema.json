@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "APEG v1.0 Installation Report",
+  "type": "object",
+  "required": [
+    "repo",
+    "result",
+    "environment"
+  ],
+  "properties": {
+    "repo": {
+      "type": "string"
+    },
+    "result": {
+      "type": "string",
+      "enum": [
+        "success",
+        "partial",
+        "fail"
+      ]
+    },
+    "environment": {
+      "type": "object",
+      "properties": {
+        "python": {
+          "type": "string"
+        },
+        "torch": {
+          "type": "string"
+        },
+        "cuda": {
+          "type": "string"
+        },
+        "os": {
+          "type": "string"
+        },
+        "gpu": {
+          "type": "string"
+        }
+      }
+    },
+    "notes": {
+      "type": "string"
+    },
+    "error_log": {
+      "type": "string"
+    }
+  }
+}
